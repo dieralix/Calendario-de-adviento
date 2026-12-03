@@ -367,7 +367,7 @@
     <p class="dedicatoria">Un regalo de Ali para Katan</p>
 
     <div class="descripcion-calendario">
-      <strong>25 días · 25 cartas</strong> desde Enero 2025 hasta Enero 2027. Cada carta se desbloquea según el día de diciembre (y solo una carta nueva por día); las cartas que ya abras quedan disponibles para que las veas siempre.
+      <strong>25 días · 25 cartas</strong> desde Enero 2025 hasta Enero 2027. Se van desbloqueando según el día de diciembre, y las cartas que ya abras quedan disponibles para que las veas siempre.
     </div>
 
     <div class="contador" id="contador">
@@ -390,13 +390,13 @@
   </div>
 
   <script>
-    const CLAVE_ESTADO = "calendario_25_dias_adviento_v2";
+    const CLAVE_ESTADO = "calendario_25_dias_por_dia_v3";
 
     // Pon el nombre exacto de cada imagen en "imagen:", por ejemplo: "carta-1.png"
     const cartas = [
       { id: "c1", num: 1, etiqueta: "Enero 2025", imagen: "" },
       { id: "c2", num: 2, etiqueta: "Febrero 2025", imagen: "" },
-      { id: "c3", num: 3, etiqueta: "Marzo 2025", imagen: "carta" },
+      { id: "c3", num: 3, etiqueta: "Marzo 2025", imagen: "" },
       { id: "c4", num: 4, etiqueta: "Abril 2025", imagen: "" },
       { id: "c5", num: 5, etiqueta: "Mayo 2025", imagen: "carta-1.png" },
       { id: "c6", num: 6, etiqueta: "Junio 2025", imagen: "carta-2.png" },
@@ -418,19 +418,10 @@
       { id: "c22", num: 22, etiqueta: "Octubre 2026", imagen: "" },
       { id: "c23", num: 23, etiqueta: "Noviembre 2026", imagen: "" },
       { id: "c24", num: 24, etiqueta: "Diciembre 2026", imagen: "" },
-      { id: "c25", num: 25, etiqueta: "Para el siguiente año", imagen: "" }
+      { id: "c25", num: 25, etiqueta: "Enero 2027", imagen: "" }
     ];
 
-    function obtenerFechaHoy() {
-      const hoy = new Date();
-      const anio = hoy.getFullYear();
-      const mes = String(hoy.getMonth() + 1).padStart(2, "0");
-      const dia = String(hoy.getDate()).padStart(2, "0");
-      return `${anio}-${mes}-${dia}`;
-    }
-
-    // Devuelve el día máximo permitido según el día del mes en diciembre.
-    // Si aún no es diciembre, devuelve 0; si es 25 de diciembre o después, devuelve 25.
+    // Devuelve el día actual de diciembre (1 a 25). Si aún no es diciembre, devuelve 0.
     function obtenerMaximoDiaPermitido() {
       const hoy = new Date();
       const mes = hoy.getMonth(); // 11 = Diciembre
@@ -444,14 +435,13 @@
     function leerEstado() {
       try {
         const raw = localStorage.getItem(CLAVE_ESTADO);
-        if (!raw) return { abiertas: [], ultimaFechaNueva: null };
+        if (!raw) return { abiertas: [] };
         const parsed = JSON.parse(raw);
         return {
-          abiertas: Array.isArray(parsed.abiertas) ? parsed.abiertas : [],
-          ultimaFechaNueva: parsed.ultimaFechaNueva || null
+          abiertas: Array.isArray(parsed.abiertas) ? parsed.abiertas : []
         };
       } catch {
-        return { abiertas: [], ultimaFechaNueva: null };
+        return { abiertas: [] };
       }
     }
 
@@ -515,18 +505,15 @@
     }
 
     function manejarClickCarta(carta) {
-      const hoy = obtenerFechaHoy();
       const estado = leerEstado();
       const yaAbierta = estado.abiertas.includes(carta.id);
       const maxDia = obtenerMaximoDiaPermitido();
 
-      // Si ya se abrió antes, siempre puede volver a verla
       if (yaAbierta) {
         mostrarContenidoCarta(carta);
         return;
       }
 
-      // Si su número es mayor al día actual de diciembre, está bloqueada por fecha
       if (carta.num > maxDia) {
         document.getElementById("modal-titulo").textContent = `Carta ${carta.num} bloqueada 🔒`;
         document.getElementById("modal-cuerpo").innerHTML = `
@@ -539,22 +526,7 @@
         return;
       }
 
-      // Si ya abrió una carta nueva hoy, no puede desbloquear otra nueva hasta mañana
-      if (estado.ultimaFechaNueva === hoy) {
-        document.getElementById("modal-titulo").textContent = "Solo una carta nueva por día 💌";
-        document.getElementById("modal-cuerpo").innerHTML = `
-          <div class="vacio-box">
-            <div class="vacio-icono">⏳</div>
-            <p>Ya desbloqueaste una carta nueva hoy. Vuelve mañana para abrir otra; las que ya abriste las puedes ver cuando quieras.</p>
-          </div>
-        `;
-        document.getElementById("modal").classList.add("abierto");
-        return;
-      }
-
-      // Desbloquea la carta nueva para siempre y registra el día
       estado.abiertas.push(carta.id);
-      estado.ultimaFechaNueva = hoy;
       guardarEstado(estado);
       renderizarCasillas();
       mostrarContenidoCarta(carta);
@@ -602,3 +574,5 @@
   </script>
 </body>
 </html>
+
+        
