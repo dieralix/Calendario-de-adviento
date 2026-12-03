@@ -139,21 +139,8 @@
 
     .dedicatoria {
       color: #6d5f57;
-      margin: 6px 0 12px;
+      margin: 6px 0 20px;
       font-size: 1rem;
-    }
-
-    .descripcion-calendario {
-      max-width: 520px;
-      margin: 0 auto 22px;
-      padding: 14px 18px;
-      background: #fffdf9;
-      border: 1px solid #e6d8c5;
-      border-radius: 14px;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      color: #4a403a;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
     }
 
     .contador {
@@ -221,21 +208,6 @@
       box-shadow: 0 9px 18px rgba(0, 0, 0, 0.14);
     }
 
-    .casilla.bloqueada {
-      opacity: 0.65;
-      filter: grayscale(0.25);
-    }
-
-    .casilla.ya-abierta::after {
-      content: "✓";
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      font-size: 0.85rem;
-      font-weight: bold;
-      opacity: 0.9;
-    }
-
     .casilla.estilo-rojo {
       background: repeating-linear-gradient(
           90deg,
@@ -260,6 +232,16 @@
       background: linear-gradient(160deg, #fffdf9, #efe4d4);
       color: var(--texto);
       border-color: #d8c7b0;
+    }
+
+    .casilla.estilo-extra {
+      background: linear-gradient(150deg, #e7c263, var(--dorado));
+      color: #fff;
+      grid-column: span 2;
+      aspect-ratio: auto;
+      min-height: 95px;
+      justify-content: center;
+      gap: 4px;
     }
 
     .puerta-arco {
@@ -353,7 +335,7 @@
 
   <section id="portada">
     <h1 class="titulo-principal">Todo lo que<br>no te he dicho</h1>
-    <p class="subtitulo-portada">Para Katan · 25 días, 25 cartas</p>
+    <p class="subtitulo-portada">Para Katan</p>
 
     <div class="sobre-box">
       <div class="sello">💌</div>
@@ -366,17 +348,13 @@
     <h1 class="titulo-principal">Todo lo que<br>no te he dicho</h1>
     <p class="dedicatoria">Un regalo de Ali para Katan</p>
 
-    <div class="descripcion-calendario">
-      <strong>25 días · 25 cartas</strong> desde Enero 2025 hasta Enero 2027. Se van desbloqueando según el día de diciembre, y las cartas que ya abras quedan disponibles para que las veas siempre.
-    </div>
-
     <div class="contador" id="contador">
       <div class="tiempo-item"><span id="dias">--</span><small>días</small></div>
       <div class="tiempo-item"><span id="horas">--</span><small>horas</small></div>
       <div class="tiempo-item"><span id="minutos">--</span><small>minutos</small></div>
     </div>
 
-    <div class="etiqueta-mes">25 Días · 25 Cartas</div>
+    <div class="etiqueta-mes">19 Meses + 1 Carta</div>
 
     <div class="grid-cartas" id="grid-cartas"></div>
   </main>
@@ -390,93 +368,42 @@
   </div>
 
   <script>
-    const CLAVE_ESTADO = "calendario_25_dias_por_dia_v3";
-
-    // Pon el nombre exacto de cada imagen en "imagen:", por ejemplo: "carta-1.png"
     const cartas = [
-      { id: "c1", num: 1, etiqueta: "Enero 2025", imagen: "carta-3.png" },
-      { id: "c2", num: 2, etiqueta: "Febrero 2025", imagen: "carta-4.png" },
-      { id: "c3", num: 3, etiqueta: "Marzo 2025", imagen: "carta-8.png" },
-      { id: "c4", num: 4, etiqueta: "Abril 2025", imagen: "carta-9.png" },
-      { id: "c5", num: 5, etiqueta: "Mayo 2025", imagen: "carta-1.png" },
-      { id: "c6", num: 6, etiqueta: "Junio 2025", imagen: "carta-2.png" },
-      { id: "c7", num: 7, etiqueta: "Julio 2025", imagen: "carta-5.png" },
-      { id: "c8", num: 8, etiqueta: "Agosto 2025", imagen: "carta-6.png" },
-      { id: "c9", num: 9, etiqueta: "Septiembre 2025", imagen: "carta-7.png" },
-      { id: "c10", num: 10, etiqueta: "Octubre 2025", imagen: "carta10.png" },
-      { id: "c11", num: 11, etiqueta: "Noviembre 2025", imagen: "carta11.png" },
-      { id: "c12", num: 12, etiqueta: "Diciembre 2025", imagen: "carta12.png" },
-      { id: "c13", num: 13, etiqueta: "Enero 2026", imagen: "carta13.png" },
-      { id: "c14", num: 14, etiqueta: "Febrero 2026", imagen: "carta14.png" },
-      { id: "c15", num: 15, etiqueta: "Marzo 2026", imagen: "carta15.png" },
-      { id: "c16", num: 16, etiqueta: "Abril 2026", imagen: "carta16.png" },
-      { id: "c17", num: 17, etiqueta: "Mayo 2026", imagen: "carta17.png" },
-      { id: "c18", num: 18, etiqueta: "Junio 2026", imagen: "carta18.png" },
-      { id: "c19", num: 19, etiqueta: "Julio 2026", imagen: "carta19.png" },
-      { id: "c20", num: 20, etiqueta: "Agosto 2026", imagen: "carta20.png" },
-      { id: "c21", num: 21, etiqueta: "Septiembre 2026", imagen: "carta21.png" },
-      { id: "c22", num: 22, etiqueta: "Octubre 2026", imagen: "carta22.png" },
-      { id: "c23", num: 23, etiqueta: "Noviembre 2026", imagen: "carta23.png" },
-      { id: "c24", num: 24, etiqueta: "Diciembre 2026", imagen: "carta24.png" },
-      { id: "c25", num: 25, etiqueta: "Enero 2027", imagen: "carta25.png" }
+      { num: 1, etiqueta: "Mayo 2025", imagen: "carta-1.png" },
+      { num: 2, etiqueta: "Junio 2025", imagen: "carta-2.png" },
+      { num: 3, etiqueta: "Julio 2025", imagen: "carta-5.png" },
+      { num: 4, etiqueta: "Agosto 2025", imagen: "carta-6.png" },
+      { num: 5, etiqueta: "Septiembre 2025", imagen: "carta-7.png" },
+      { num: 6, etiqueta: "Mes 6", imagen: "" },
+      { num: 7, etiqueta: "Mes 7", imagen: "" },
+      { num: 8, etiqueta: "Mes 8", imagen: "" },
+      { num: 9, etiqueta: "Mes 9", imagen: "" },
+      { num: 10, etiqueta: "Mes 10", imagen: "" },
+      { num: 11, etiqueta: "Mes 11", imagen: "" },
+      { num: 12, etiqueta: "Mes 12", imagen: "" },
+      { num: 13, etiqueta: "Mes 13", imagen: "" },
+      { num: 14, etiqueta: "Mes 14", imagen: "" },
+      { num: 15, etiqueta: "Mes 15", imagen: "" },
+      { num: 16, etiqueta: "Mes 16", imagen: "" },
+      { num: 17, etiqueta: "Mes 17", imagen: "" },
+      { num: 18, etiqueta: "Mes 18", imagen: "" },
+      { num: 19, etiqueta: "Mes 19", imagen: "" },
+      { num: "✨", etiqueta: "El año que viene", imagen: "", extra: true }
     ];
-
-    // Devuelve el día actual de diciembre (1 a 25). Si aún no es diciembre, devuelve 0.
-    function obtenerMaximoDiaPermitido() {
-      const hoy = new Date();
-      const mes = hoy.getMonth(); // 11 = Diciembre
-      const dia = hoy.getDate();
-
-      if (mes < 11) return 0;
-      if (mes > 11) return 25;
-      return Math.min(25, Math.max(0, dia));
-    }
-
-    function leerEstado() {
-      try {
-        const raw = localStorage.getItem(CLAVE_ESTADO);
-        if (!raw) return { abiertas: [] };
-        const parsed = JSON.parse(raw);
-        return {
-          abiertas: Array.isArray(parsed.abiertas) ? parsed.abiertas : []
-        };
-      } catch {
-        return { abiertas: [] };
-      }
-    }
-
-    function guardarEstado(estado) {
-      try {
-        localStorage.setItem(CLAVE_ESTADO, JSON.stringify(estado));
-      } catch {}
-    }
 
     const estilos = ["estilo-rojo", "estilo-verde", "estilo-crema"];
     const grid = document.getElementById("grid-cartas");
 
-    function renderizarCasillas() {
-      grid.innerHTML = "";
-      const estado = leerEstado();
-      const maxDia = obtenerMaximoDiaPermitido();
-
-      cartas.forEach((carta, index) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const yaAbierta = estado.abiertas.includes(carta.id);
-        const disponiblePorFecha = carta.num <= maxDia || yaAbierta;
-
-        btn.className = `casilla ${estilos[index % estilos.length]} ${yaAbierta ? "ya-abierta" : ""} ${!disponiblePorFecha ? "bloqueada" : ""}`;
-        btn.innerHTML = `
-          <span class="puerta-arco">${!disponiblePorFecha ? "🔒" : ""}</span>
-          <span class="num-carta">${carta.num}</span>
-          <span class="sub-carta">${carta.etiqueta}</span>
-        `;
-        btn.onclick = () => manejarClickCarta(carta);
-        grid.appendChild(btn);
-      });
-    }
-
-    renderizarCasillas();
+    cartas.forEach((carta, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `casilla ${carta.extra ? "estilo-extra" : estilos[index % estilos.length]}`;
+      btn.innerHTML = carta.extra
+        ? `<span class="num-carta">${carta.num}</span><span class="sub-carta">${carta.etiqueta}</span>`
+        : `<span class="puerta-arco"></span><span class="num-carta">${carta.num}</span><span class="sub-carta">${carta.etiqueta}</span>`;
+      btn.onclick = () => abrirModal(carta);
+      grid.appendChild(btn);
+    });
 
     function abrirCalendario() {
       document.getElementById("portada").classList.add("oculta");
@@ -486,8 +413,9 @@
       }, 350);
     }
 
-    function mostrarContenidoCarta(carta) {
-      document.getElementById("modal-titulo").textContent = `Carta ${carta.num} · ${carta.etiqueta}`;
+    function abrirModal(carta) {
+      document.getElementById("modal-titulo").textContent =
+        carta.extra ? carta.etiqueta : `Carta ${carta.num} · ${carta.etiqueta}`;
 
       const cuerpo = document.getElementById("modal-cuerpo");
       if (carta.imagen) {
@@ -502,34 +430,6 @@
       }
 
       document.getElementById("modal").classList.add("abierto");
-    }
-
-    function manejarClickCarta(carta) {
-      const estado = leerEstado();
-      const yaAbierta = estado.abiertas.includes(carta.id);
-      const maxDia = obtenerMaximoDiaPermitido();
-
-      if (yaAbierta) {
-        mostrarContenidoCarta(carta);
-        return;
-      }
-
-      if (carta.num > maxDia) {
-        document.getElementById("modal-titulo").textContent = `Carta ${carta.num} bloqueada 🔒`;
-        document.getElementById("modal-cuerpo").innerHTML = `
-          <div class="vacio-box">
-            <div class="vacio-icono">🎄</div>
-            <p>Esta carta corresponde al <strong>${carta.num} de diciembre</strong>. Vuelve ese día para abrirla.</p>
-          </div>
-        `;
-        document.getElementById("modal").classList.add("abierto");
-        return;
-      }
-
-      estado.abiertas.push(carta.id);
-      guardarEstado(estado);
-      renderizarCasillas();
-      mostrarContenidoCarta(carta);
     }
 
     function cerrarModal() {
